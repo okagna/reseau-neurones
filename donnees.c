@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <stdlib.h>
 #include "donnees.h"
 
 int lire_csv(const char *chemin, Echantillon *data, int max) 
@@ -20,4 +21,20 @@ int lire_csv(const char *chemin, Echantillon *data, int max)
     } 
     fclose(f); 
     return n;                                      /* nombre de lignes lues */ 
+}
+
+
+/* Melange les n echantillons au hasard (algorithme de Fisher-Yates) */
+void melanger(Echantillon *data, int n)
+{
+    int i, j;
+    Echantillon tmp;
+
+    for (i=n-1; i>0; i--) {       /* de la derniere case vers le debut */
+        j=rand()%(i+1);           /* indice au hasard entre 0 et i */
+
+        tmp=data[i];              /* echange des cases i et j */
+        data[i]=data[j];
+        data[j]=tmp;
+    }
 }

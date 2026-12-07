@@ -7,3 +7,4 @@ typedef struct {
 } Echantillon;
 
 int lire_csv(const char *chemin, Echantillon *data, int max);
+void melanger(Echantillon *data, int n);
