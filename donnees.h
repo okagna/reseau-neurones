@@ -8,3 +8,6 @@ typedef struct {
 
 int lire_csv(const char *chemin, Echantillon *data, int max);
 void melanger(Echantillon *data, int n);
+void separer(Echantillon *data, int n,
+             Echantillon **app, int *n_app,
+             Echantillon **test,  int *n_test);
