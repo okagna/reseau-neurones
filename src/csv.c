@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include "donnees.h"
+#include "csv.h"
 
 int lire_csv(const char *chemin, Echantillon *data, int max) 
 { 
@@ -43,14 +43,14 @@ void melanger(Echantillon *data, int n)
 /* Coupe le tableau (deja melange) en deux parties, sans recopier les donnees :
    - apprentissage : les 80 % premieres lignes
    - test          : les 20 % restantes
-   train et test sont des pointeurs vers des cases du tableau data. */
+   app et test sont des pointeurs vers des cases du tableau data. */
 void separer(Echantillon *data, int n,
-             Echantillon **train, int *n_train,
+             Echantillon **app, int *n_app,
              Echantillon **test,  int *n_test)
 {
-    *n_train = (int)(n * 0.8);      /* 520 * 0.8 = 416 lignes */
-    *n_test  = n - *n_train;        /* 520 - 416 = 104 lignes */
+    *n_app = (int)(n * 0.8);      /* 520 * 0.8 = 416 lignes */
+    *n_test  = n - *n_app;        /* 520 - 416 = 104 lignes */
 
-    *train = data;                  /* debut du tableau */
-    *test  = data + *n_train;       /* case numero 416 */
+    *app = data;                  /* debut du tableau */
+    *test  = data + *n_app;       /* case numero 416 */
 }
