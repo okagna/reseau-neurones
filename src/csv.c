@@ -54,3 +54,29 @@ void separer(Echantillon *data, int n,
     *app = data;                  /* debut du tableau */
     *test  = data + *n_app;       /* case numero 416 */
 }
+
+
+/* Calcule le min et le max de chaque colonne sur les n lignes de data.
+   A appeler sur le jeu d'APPRENTISSAGE seulement. */
+void calculer_min_max(const Echantillon *data, int n, Normalisation *norm)
+{
+    int i, j;
+
+    /* On part de la premiere ligne */
+    for (j = 0; j < NB_ENTREES; j++) {
+        norm->min_x[j] = data[0].x[j];
+        norm->max_x[j] = data[0].x[j];
+    }
+    norm->min_y = data[0].y;
+    norm->max_y = data[0].y;
+
+    /* On compare avec toutes les autres lignes */
+    for (i = 1; i < n; i++) {
+        for (j = 0; j < NB_ENTREES; j++) {
+            if (data[i].x[j] < norm->min_x[j]) norm->min_x[j] = data[i].x[j];
+            if (data[i].x[j] > norm->max_x[j]) norm->max_x[j] = data[i].x[j];
+        }
+        if (data[i].y < norm->min_y) norm->min_y = data[i].y;
+        if (data[i].y > norm->max_y) norm->max_y = data[i].y;
+    }
+}
