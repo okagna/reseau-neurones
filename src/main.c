@@ -25,6 +25,10 @@ Echantillon data[600];
     printf("TempExt : min %.1f, max %.1f\n", norm.min_x[1], norm.max_x[1]);
     printf("Conso   : min %.1f, max %.1f\n", norm.min_y, norm.max_y);
 
+    normaliser(app,  n_app,  &norm);   /* min/max de l'apprentissage */
+    normaliser(test, n_test, &norm);   /* MEMES min/max, pas ceux du test */
+    printf("1re ligne app normalisee : %.3f %.3f %.3f %.3f %.3f -> %.3f\n",
+           app[0].x[0], app[0].x[1], app[0].x[2], app[0].x[3], app[0].x[4], app[0].y);
 
 return 0;
 }

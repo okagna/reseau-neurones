@@ -80,3 +80,17 @@ void calculer_min_max(const Echantillon *data, int n, Normalisation *norm)
         if (data[i].y > norm->max_y) norm->max_y = data[i].y;
     }
 }
+
+
+/* Ramene chaque valeur entre 0 et 1 : x' = (x - min) / (max - min).
+   Les min/max viennent de l'apprentissage, meme pour normaliser le test. */
+void normaliser(Echantillon *data, int n, const Normalisation *norm)
+{
+    int i, j;
+    for (i = 0; i < n; i++) {
+        for (j = 0; j < NB_ENTREES; j++)
+            data[i].x[j] = (data[i].x[j] - norm->min_x[j])
+                         / (norm->max_x[j] - norm->min_x[j]);
+        data[i].y = (data[i].y - norm->min_y) / (norm->max_y - norm->min_y);
+    }
+}

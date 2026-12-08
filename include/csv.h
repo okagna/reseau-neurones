@@ -18,3 +18,4 @@ void separer(Echantillon *data, int n,
              Echantillon **app, int *n_app,
              Echantillon **test,  int *n_test);
 void calculer_min_max(const Echantillon *data, int n, Normalisation *norm);
+void normaliser(Echantillon *data, int n, const Normalisation *norm);
