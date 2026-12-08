@@ -1,6 +1,14 @@
-#include <stdio.h>
-#include <stdlib.h>
 #include "csv.h"
+
+bool valeurs_valides(const Echantillon *e)
+{
+   return (e->x[0] >= 18 && e->x[0] <= 26) &&   /* TempInt */
+          (e->x[1] >= -5 && e->x[1] <= 40) &&   /* TempExt */
+          (e->x[2] >= 20 && e->x[2] <= 90) &&  /* Humid */
+          (e->x[3] >= 0 && e->x[3] <= 1000) && /*Luminosite */
+          (e->x[4] == 0 || e->x[4] == 1) &&      /* Presence */
+          (e->y >= 80 && e->y <= 650);                        /* Conso */
+}
 
 int lire_csv(const char *chemin, Echantillon *data, int max) 
 { 
@@ -14,7 +22,7 @@ int lire_csv(const char *chemin, Echantillon *data, int max)
         Echantillon *e = &data[n]; 
         if (sscanf(ligne, "%lf,%lf,%lf,%lf,%lf,%lf", 
                    &e->x[0], &e->x[1], &e->x[2], 
-                   &e->x[3], &e->x[4], &e->y) == 6) 
+                   &e->x[3], &e->x[4], &e->y) == 6 && valeurs_valides(e)) 
             n++;                                   /* ligne valide */ 
         else 
             fprintf(stderr, "Ligne ignoree : %s", ligne); 
@@ -52,7 +60,7 @@ void separer(Echantillon *data, int n,
     *n_test  = n - *n_app;        /* 520 - 416 = 104 lignes */
 
     *app = data;                  /* debut du tableau */
-    *test  = data + *n_app;       /* case numero 416 */
+    *test = data + *n_app;       /* case numero 416 */
 }
 
 

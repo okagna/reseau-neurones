@@ -1,5 +1,3 @@
-#include <stdio.h>
-#include <stdlib.h>
 #include "csv.h"
 
 
@@ -22,7 +20,10 @@ Echantillon data[600];
     printf("Conso de la 1re ligne : %.1f\n", data[0].y);
     printf("Apprentissage : %d lignes | Test : %d lignes\n", n_app, n_test);
     printf("1re ligne du test (conso) : %.1f\n", test[0].y);
+    printf("TempInt : min %.1f, max %.1f\n", norm.min_x[0], norm.max_x[0]);
     printf("TempExt : min %.1f, max %.1f\n", norm.min_x[1], norm.max_x[1]);
+    printf("Humid  : min %.1f, max %.1f\n", norm.min_x[2], norm.max_x[2]);
+    printf("Luminosite : min %.1f, max %.1f\n", norm.min_x[3], norm.max_x[3]);
     printf("Conso   : min %.1f, max %.1f\n", norm.min_y, norm.max_y);
 
     normaliser(app,  n_app,  &norm);   /* min/max de l'apprentissage */
