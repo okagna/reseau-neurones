@@ -1,4 +1,8 @@
+#include <stdio.h>
+#include <stdlib.h>
 #include "csv.h"
+#include "reseau.h"
+#include "apprentissage.h"
 
 
 int main(void) {
@@ -30,6 +34,25 @@ Echantillon data[600];
     normaliser(test, n_test, &norm);   /* MEMES min/max, pas ceux du test */
     printf("1re ligne app normalisee : %.3f %.3f %.3f %.3f %.3f -> %.3f\n",
            app[0].x[0], app[0].x[1], app[0].x[2], app[0].x[3], app[0].x[4], app[0].y);
+
+    // Partie Semaine 2 : initialisation, forward, MSE et 1 iteration de backprop
+    Reseau r;
+    initialiser_reseau(&r, ACT_RELU);
+    double lr = 0.01;
+
+    printf("\n--- Avant 1 iteration ---\n");
+    afficher_poids(&r);
+    double pred_avant = forward_pass(&r, app[0].x);
+    double mse_avant = calculer_mse(&r, &app[0], 1);
+    printf("Cible : %.4f | Pred : %.4f | MSE : %.6f\n", app[0].y, pred_avant, mse_avant);
+
+    retropropagation_1_iter(&r, app[0].x, app[0].y, lr);
+
+    printf("\n--- Apres 1 iteration ---\n");
+    afficher_poids(&r);
+    double pred_apres = forward_pass(&r, app[0].x);
+    double mse_apres = calculer_mse(&r, &app[0], 1);
+    printf("Cible : %.4f | Pred : %.4f | MSE : %.6f\n", app[0].y, pred_apres, mse_apres);
 
 return 0;
 }

@@ -2,6 +2,10 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+#ifndef CSV_H
+#define CSV_H
+
+
 #define NB_ENTREES 5
 
 
@@ -24,3 +28,5 @@ void separer(Echantillon *data, int n,
 void calculer_min_max(const Echantillon *data, int n, Normalisation *norm);
 void normaliser(Echantillon *data, int n, const Normalisation *norm);
 bool valeurs_valides(const Echantillon *e);
+
+#endif
