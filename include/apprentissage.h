@@ -3,15 +3,22 @@
 
 #include "reseau.h"
 
-// Calcule la sortie du reseau pour un vecteur d'entrees (5 -> 8 -> 4 -> 1)
+// --- Forward et erreur (Semaine 2) ---
 double forward_pass(Reseau *r, const double entrees[NB_ENTREES]);
-
-// Calcule l'erreur quadratique moyenne (MSE) sur un tableau d'echantillons
 double calculer_mse(Reseau *r, const Echantillon *donnees, int nb_echantillons);
-
-// Effectue 1 iteration de retropropagation et met a jour les poids et biais
 void retropropagation_1_iter(Reseau *r, const double entrees[NB_ENTREES], double cible, double lr);
 
+// --- Normalisation et entrainement (Semaine 3) ---
+double denormaliser_y(double y_norm, const Normalisation *norm);
+void entrainer_reseau(Reseau *r, Echantillon *app, int n_app,
+                      const Echantillon *test, int n_test,
+                      int nb_epoques, double lr, const char *chemin_erreurs);
 
+// --- Sauvegarde, evaluation et saisie clavier (Semaine 3) ---
+int sauvegarder_modele_complet(const char *chemin, const Reseau *r,
+                               const Normalisation *norm, int nb_epoques, double lr);
+void evaluer_test(Reseau *r, const Echantillon *test, int n_test,
+                  const Normalisation *norm, const char *chemin_predictions);
+void predire_clavier(Reseau *r, const Normalisation *norm);
 
 #endif

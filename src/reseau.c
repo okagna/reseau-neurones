@@ -1,18 +1,15 @@
-
+#include <stdio.h>
+#include <stdlib.h>
 #include "reseau.h"
 
-// Tire un poids aleatoire non nul entre -0.5 et 0.5
+// --- Poids aleatoire non nul ---
 static double poids_hasard(void) {
     double v = ((double)rand() / (double)RAND_MAX) - 0.5;
     if (v == 0.0) v = 0.1;
     return v;
 }
 
-// Initialise les poids au hasard et met les biais a 0
-/*
-
-
-*/
+// --- Initialisation des poids et biais ---
 void initialiser_reseau(Reseau *r, Activation act) {
     if (r == NULL) return;
     r->act = act;
@@ -33,7 +30,7 @@ void initialiser_reseau(Reseau *r, Activation act) {
     for (int j = 0; j < N_OUT; j++) { r->b3[j] = 0.0; r->out[j] = 0.0; }
 }
 
-// Affiche quelques poids et biais dans le terminal
+// --- Affichage console ---
 void afficher_poids(const Reseau *r) {
     if (r == NULL) return;
     printf("W1[0][0] = %.4f | b1[0] = %.4f\n", r->W1[0][0], r->b1[0]);
@@ -41,7 +38,7 @@ void afficher_poids(const Reseau *r) {
     printf("W3[0][0] = %.4f | b3[0] = %.4f\n", r->W3[0][0], r->b3[0]);
 }
 
-// Sauvegarde tous les poids et biais dans un fichier texte
+// --- Sauvegarde des poids et biais ---
 int sauvegarder_poids(const char *chemin, const Reseau *r) {
     if (chemin == NULL || r == NULL) return -1;
 
